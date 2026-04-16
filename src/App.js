@@ -49,19 +49,16 @@ function App() {
   const deleteTask = (id) => {
     setTasks(tasks.filter((t) => t.id !== id));
   };
-
-  // 📊 Progress
+  
   const total = tasks.length;
   const done = tasks.filter((t) => t.completed).length;
   const progress = total === 0 ? 0 : (done / total) * 100;
 
-  // 📅 Filter
   const filteredTasks =
     selectedDate === "all"
       ? tasks
       : tasks.filter((t) => t.date === selectedDate);
 
-  // 🔽 Sort
   const sortedTasks = [...filteredTasks].sort((a, b) => {
     switch (sortBy) {
       case "az":
